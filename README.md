@@ -1,5 +1,7 @@
 # Magribache · Citernes souples sur mesure
 
+**[Voir la landing page sur Netlify](https://citerne-souple-01a682.netlify.app/)**
+
 Cette landing page présente les citernes souples de Magribache, fabricant marocain de réserves d’eau de **1 à 250 m³**. Elle permet aux visiteurs de découvrir les installations, de préciser leur besoin et de demander un devis depuis un téléphone ou un ordinateur.
 
 **Le dépôt contient le front-end.** Le formulaire transmet actuellement les demandes à une application Google Apps Script externe. La section [Intégration du back-end](#intégration-du-back-end) décrit les données à recevoir et le travail à prévoir côté serveur.
@@ -41,9 +43,24 @@ Ouvrir `index.html` dans un navigateur récent. On peut aussi télécharger le Z
 
 Sur mobile, le navigateur charge en priorité un cadrage vertical de la première photo. Les suivantes sont chargées progressivement. Les animations d’entrée sont raccourcies et les diaporamas automatiques s’arrêtent quand la réduction des mouvements est activée.
 
-## Google PageSpeed Insights et performances mobiles
+## Google PageSpeed Insights
 
-Le premier test mobile Google PageSpeed Insights, réalisé avant les optimisations, indiquait **60/100 en SEO** d’après le porteur du projet. Le rapport d’origine et les scores après optimisation restent à confirmer sur la version publiée.
+Audit du 12 décembre 2026 sur la [version déployée sur Netlify](https://citerne-souple-01a682.netlify.app/), avec Lighthouse 13.7.0.
+
+| Rapport | Performances | Accessibilité | Bonnes pratiques | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| [Mobile](https://pagespeed.web.dev/analysis/https-citerne-souple-01a682-netlify-app/8indbp3ygocndwg44n5896?form_factor=mobile) | 100/100 | 100/100 | 100/100 | 100/100 |
+| [Ordinateur](https://pagespeed.web.dev/analysis/https-citerne-souple-01a682-netlify-app/8indbp3ygocndwg44n5896?form_factor=desktop) | 100/100 | 100/100 | 100/100 | 100/100 |
+
+| Indicateur | Mobile | Ordinateur |
+| --- | ---: | ---: |
+| Premier contenu visible (FCP) | 0,9 s | 0,3 s |
+| Plus grand élément visible (LCP) | 1,4 s | 0,5 s |
+| Temps de blocage total (TBT) | 0 ms | 0 ms |
+| Décalage cumulé de mise en page (CLS) | 0,022 | 0,01 |
+| Speed Index | 1,7 s | 0,9 s |
+
+Ces mesures de laboratoire correspondent à un chargement initial. Le test mobile simule un Moto G Power sur une connexion 4G lente. Google ne disposait pas de données de terrain pour cette URL lors de l’audit.
 
 ### Mesures locales avant et après optimisation
 
