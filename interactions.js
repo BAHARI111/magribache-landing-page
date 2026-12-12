@@ -321,14 +321,6 @@ window.addEventListener("pageshow", updateCompletion);
 updateCompletion();
 const submit = form.querySelector(".submit");
 const status = form.querySelector(".status");
-form.addEventListener("submit", event => {
-  if (submit.disabled || form.elements.site_web.value) {
-    event.preventDefault();
-    return;
-  }
-  submit.disabled = true;
-  status.textContent = "Envoi de votre demande en cours…";
-});
 window.addEventListener("pageshow", () => {
   submit.disabled = false;
   status.textContent = "";
