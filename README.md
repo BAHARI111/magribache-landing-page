@@ -62,6 +62,18 @@ Audit du 12 décembre 2026 sur la [version déployée sur Netlify](https://citer
 
 Ces mesures de laboratoire correspondent à un chargement initial. Le test mobile simule un Moto G Power sur une connexion 4G lente. Google ne disposait pas de données de terrain pour cette URL lors de l’audit.
 
+### Captures d’écran PageSpeed Insights
+
+Le score de performance mobile varie légèrement entre les deux tests. La capture affiche **99/100** et le rapport lié plus haut indique **100/100**. Sur les deux captures, l’accessibilité, les bonnes pratiques et le SEO atteignent **100/100**.
+
+**Mobile**
+
+![PageSpeed Insights sur mobile — performances 99/100, navigation agentique 2/2](docs/pagespeed/mobile.png)
+
+**Bureau**
+
+![PageSpeed Insights sur ordinateur — performances 100/100, navigation agentique 2/2](docs/pagespeed/bureau.png)
+
 ### Mesures locales avant et après optimisation
 
 Ces mesures proviennent de deux essais dans Edge à cache vide sur un écran simulé de 390 × 844 px, avec un débit descendant de 400 Ko/s, une latence de 90 ms et un processeur ralenti d’un facteur quatre.
