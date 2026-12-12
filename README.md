@@ -41,6 +41,22 @@ Ouvrir `index.html` dans un navigateur récent. On peut aussi télécharger le Z
 
 Sur mobile, le navigateur charge en priorité un cadrage vertical de la première photo. Les suivantes sont chargées progressivement. Les animations d’entrée sont raccourcies et les diaporamas automatiques s’arrêtent quand la réduction des mouvements est activée.
 
+## Google PageSpeed Insights et performances mobiles
+
+Le premier test mobile Google PageSpeed Insights, réalisé avant les optimisations, indiquait **60/100 en SEO** d’après le porteur du projet. Le rapport d’origine et les scores après optimisation restent à confirmer sur la version publiée.
+
+### Mesures locales avant et après optimisation
+
+Ces mesures proviennent de deux essais dans Edge à cache vide sur un écran simulé de 390 × 844 px, avec un débit descendant de 400 Ko/s, une latence de 90 ms et un processeur ralenti d’un facteur quatre.
+
+| Indicateur | Avant | Après |
+| --- | ---: | ---: |
+| Poids des ressources dont le chargement a démarré dans les 1,5 premières secondes, hors HTML | 1,84 Mo | 174 Ko |
+| Poids des deux fichiers de polices | 337 Ko | 53 Ko |
+| Affichage du plus grand élément visible (LCP) | Non mesuré | 3,2 s |
+
+Le poids des ressources demandées au démarrage a diminué d’environ **91 %**. Ce pourcentage mesure la réduction des octets demandés. Le score de performance Google nécessite un audit distinct de la page hébergée.
+
 ## Où intervenir dans le code
 
 | Fichier | Rôle |
