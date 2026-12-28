@@ -38,6 +38,7 @@ devisForm.addEventListener('submit', async function(event) {
     }
 
     statusMessage.textContent = result.message || 'Votre demande a bien été envoyée.'
+    if (!crmPayload.site_web) devisForm.dispatchEvent(new Event('devis:confirmed'))
   } catch (error) {
     console.error('Échec de l’envoi de la demande CRM', error)
     statusMessage.textContent = error instanceof Error
