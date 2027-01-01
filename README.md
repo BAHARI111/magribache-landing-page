@@ -1,6 +1,6 @@
 # Magribache · Citernes souples sur mesure
 
-**[Voir la landing page sur Netlify](https://citerne-souple-01a682.netlify.app/)**
+**[Voir la landing page sur Netlify](https://citerne-souple.netlify.app/)**
 
 Cette landing page présente les citernes souples de Magribache, fabricant marocain de réserves d’eau de **1 à 250 m³**. Elle permet aux visiteurs de découvrir les installations, de préciser leur besoin et de demander un devis depuis un téléphone ou un ordinateur.
 
@@ -98,7 +98,7 @@ Le poids des ressources demandées au démarrage a diminué d’environ **91 %**
 
 ## Intégration du back-end
 
-Le formulaire de la section `#devis` envoie un `POST` JSON vers `http://localhost:3000/api/leads/website` (configuré dans `script.js`). Le serveur valide les coordonnées, l’usage et la capacité. Il fixe `source` à `WEBSITE`, `status` à `NEW` et `priority` à `MEDIUM`.
+Sur Netlify, le formulaire de la section `#devis` envoie un `POST` JSON vers `https://lyrical-ghostwhite-cormorant-80.hostingersite.com/api/leads/website`. En local (`localhost`, `127.0.0.1`, `[::1]` ou `file:`), `script.js` conserve la route de développement `http://localhost:3000/api/leads/website`. Le serveur valide les coordonnées, l’usage et la capacité. Il fixe `source` à `WEBSITE`, `status` à `NEW` et `priority` à `MEDIUM`.
 
 ### Champs transmis
 
@@ -117,7 +117,7 @@ Le formulaire de la section `#devis` envoie un `POST` JSON vers `http://localhos
 
 ### Déployer le formulaire
 
-1. Définir `LANDING_PAGE_ORIGIN` sur le serveur CRM avec l’origine HTTPS exacte du site, sans chemin ni barre oblique finale.
-2. Dans `script.js`, remplacer `http://localhost:3000` par l’origine HTTPS du CRM en conservant le chemin `/api/leads/website`.
+1. Définir `LANDING_PAGE_ORIGIN` sur le serveur CRM à `https://citerne-souple.netlify.app`, sans barre oblique finale.
+2. Vérifier que le CRM autorise les requêtes `OPTIONS` et `POST` avec `Content-Type: application/json` depuis cette origine. Le Pixel envoie `Lead` uniquement après consentement et confirmation du CRM (statut HTTP 2xx et `success: true`, champ anti-spam vide).
 3. Réserver `CRM_API_KEY` aux appels entre serveurs vers `/api/leads`.
 4. Vérifier qu’une demande sans e-mail est acceptée, que le zéro initial du téléphone est conservé et que les valeurs de `source`, `status` et `priority` correspondent aux enums du serveur.
